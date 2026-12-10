@@ -14,28 +14,24 @@ Note: The length of path between two nodes is represented by the number of edges
 
 https://leetcode.com/problems/diameter-of-binary-tree/
 */
+
 // Time O(N)
 // Space O(1)
 var diameterOfBinaryTree = function(root) {
-  if(!root) {
-    return 0;
-  }
-  let result = {max: 0};
-  height(root, result);
-  return result.max;
+    let result = {n : 0};
+    getHeight(root, result);
+    return result.n;
 };
 
-function height(node, result) {
-  // Write your code here.
-  if(!node) {
-      return 0;
-  }
-  // Get the height of left and right branches
-  let left = height(node.left, result);
-  let right = height(node.right, result);
-  
-  // This will consider the max path between both nodes
-  result.max = Math.max(left + right, result.max)
-  
-  return Math.max(left, right) + 1;
+function getHeight(node, result) {
+    if (!node) {
+        return 0;
+    }
+    let left = getHeight(node.left, result);
+    let right = getHeight(node.right, result);
+    // Path through current node = left edges + right edges
+    result.n = Math.max(left + right, result.n)
+
+    // Return height of this subtree to its parent
+    return Math.max(left, right) + 1;
 }
